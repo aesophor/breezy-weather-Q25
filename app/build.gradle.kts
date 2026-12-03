@@ -23,7 +23,7 @@ configure<ApplicationExtension> {
     namespace = "org.breezyweather"
 
     defaultConfig {
-        applicationId = "org.breezyweather"
+        applicationId = "dev.aesophor.weather"
         versionCode = 60203
         versionName = "6.2.3"
 
@@ -50,12 +50,28 @@ configure<ApplicationExtension> {
         }
     }
 
+    // Release signing: reads the git-ignored keystore.properties at the repo root, if present
+    val keystoreProperties = Properties()
+    val keystorePropertiesFile = project.rootProject.file("keystore.properties")
+    if (keystorePropertiesFile.canRead()) {
+        keystoreProperties.load(keystorePropertiesFile.inputStream())
+        signingConfigs {
+            create("release") {
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         named("debug") {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-r${getCommitCount()}"
         }
         named("release") {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isShrinkResources = true
             isMinifyEnabled = true
             isDebuggable = false

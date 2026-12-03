@@ -43,3 +43,7 @@ bin/
 /currentPosition.properties
 /captures
 /local.properties
+
+### Release signing ###
+keystore.properties
+*.jks

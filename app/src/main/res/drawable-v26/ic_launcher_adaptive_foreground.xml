@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fits the logo in the 66dp safe zone of the 108dp adaptive icon canvas: (108 - 66) / 2 / 108 = 19.44% -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_logo"
+    android:inset="19.44%" />
