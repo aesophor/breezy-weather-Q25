@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#292d3e</color>
+    <!-- Launcher icon tile: adaptive icons are drawn over black, so a transparent background is not possible -->
+    <color name="ic_launcher_tile">#5F96D0</color>
 </resources>
